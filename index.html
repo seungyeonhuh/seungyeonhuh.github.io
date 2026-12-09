@@ -9,13 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FDFCFA;
+    --bg: #FFFFFF;
     --card: #FFFFFF;
     --text: #22221F;
     --muted: #6F6C66;
     --line: #E8E4DB;
     --accent: #2F6B4F;
     --accent-soft: #EDF4EF;
+    --shadow: 0 1px 2px rgba(23,23,20,.04), 0 4px 14px rgba(23,23,20,.05);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 70px; }
@@ -29,13 +30,13 @@
   }
   a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: .2s; }
   a:hover { border-bottom-color: var(--accent); }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
   em { font-style: italic; }
 
   /* ---------------- nav ---------------- */
   nav {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(253, 252, 250, 0.93);
+    background: rgba(255, 255, 255, 0.93);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
@@ -68,7 +69,7 @@
   h1 { font-size: 50px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-top: 8px; }
   .korean { font-size: 19px; color: var(--muted); font-weight: 500; margin-left: 10px; }
   .aims { margin-top: 18px; }
-  .aims p { font-size: 16.5px; color: #43423E; }
+  .aims p { font-size: 17px; color: #43423E; max-width: 56ch; }
   .aims p + p { margin-top: 5px; }
   .aims strong { font-weight: 600; color: var(--text); }
   .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
@@ -118,11 +119,12 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
+    box-shadow: var(--shadow);
     margin-bottom: 12px;
     overflow: hidden;
     transition: border-color .2s;
   }
-  details.card[open] { border-color: #D8D2C4; }
+  details.card[open] { border-color: #DFDACE; box-shadow: 0 1px 2px rgba(23,23,20,.04), 0 10px 28px rgba(23,23,20,.07); }
   details.card > summary {
     list-style: none;
     cursor: pointer;
@@ -132,7 +134,7 @@
   details.card > summary::-webkit-details-marker { display: none; }
   .eyebrow { font-size: 12.5px; font-weight: 600; color: var(--accent); letter-spacing: .05em; }
   .card-title { font-size: 19px; font-weight: 700; letter-spacing: -.01em; margin-top: 3px; line-height: 1.35; padding-right: 34px; }
-  .card-sum { color: var(--muted); font-size: 15px; margin-top: 7px; }
+  .card-sum { color: var(--muted); font-size: 15px; margin-top: 7px; max-width: 78ch; }
   .card-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
   .status-tag {
     font-size: 11.5px; font-weight: 500;
@@ -167,7 +169,7 @@
   .stage .st-num { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: .06em; }
   .stage .st-title { font-weight: 600; font-size: 15px; margin-top: 1px; }
   .stage p { font-size: 15px; color: #4A4945; margin-top: 3px; }
-  .stage .st-q { font-size: 14.5px; color: var(--muted); margin-top: 2px; line-height: 1.6; }
+  .stage .st-q { font-size: 14.5px; color: var(--muted); margin-top: 2px; line-height: 1.6; max-width: 86ch; }
   .stage .planned { font-size: 11px; font-weight: 600; color: #8A6D3B; background: #FAF3E4; border: 1px solid #EBDDBF; padding: 1px 8px; border-radius: 999px; margin-left: 7px; vertical-align: 2px; }
   .stage .st-methods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
   .stage .st-methods span {
@@ -188,17 +190,18 @@
   .pub:last-child { border-bottom: none; }
   .pub .authors { font-size: 15px; }
   .pub .me { font-weight: 700; }
-  .pub .ptitle { font-style: italic; font-size: 16px; margin-top: 4px; line-height: 1.5; }
+  .pub .ptitle { font-style: italic; font-size: 16px; margin-top: 4px; line-height: 1.5; max-width: 86ch; }
   .pub .pmeta { font-size: 13.5px; color: var(--muted); margin-top: 6px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .pub .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
   .pub .foot { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
 
   /* ---------------- skills grid ---------------- */
-  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   details.skill {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
+    box-shadow: var(--shadow);
   }
   details.skill > summary {
     list-style: none; cursor: pointer;
@@ -218,6 +221,7 @@
     border: 1px solid var(--line);
     border-radius: 8px;
     background: var(--card);
+    box-shadow: var(--shadow);
   }
   details.fig > summary {
     list-style: none; cursor: pointer;
@@ -246,6 +250,7 @@
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 18px 18px 20px;
+    box-shadow: var(--shadow);
   }
   .bcard .bt { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; }
   .bcard .bm { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
@@ -257,6 +262,7 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 26px 28px;
+    box-shadow: var(--shadow);
   }
   .ccard .crow { display: grid; grid-template-columns: 120px 1fr; gap: 6px 18px; padding: 9px 0; font-size: 15px; }
   .ccard .crow + .crow { border-top: 1px solid var(--line); }
@@ -274,6 +280,10 @@
   footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 
   /* ---------------- mobile ---------------- */
+  @media (max-width: 980px) {
+    .sgrid { grid-template-columns: repeat(2, 1fr); }
+    .bgrid { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 640px) {
     nav ul { gap: 15px; font-size: 13px; }
     header { padding: 46px 0 36px; }
@@ -360,14 +370,14 @@
       <div class="stage">
         <div class="st-num">STAGE 01</div>
         <div class="st-title">Target identification</div>
-        <div class="st-q">Which mtDNA variants are present in the cancer cell and absent from the normal cell, and can serve as a binding site the editor will recognize?</div>
-        <div class="st-methods"><span>Colorectal cancer cell culture</span><span>DNA extraction</span><span>DNA library preparation</span><span>Mitochondrial whole-genome sequencing (Illumina MiniSeq)</span><span>Variant calling</span></div>
+        <div class="st-q">Which mtDNA variants are present in colorectal cancer lines and absent from normal colon epithelium, and can serve as a binding site the editor will recognize?</div>
+        <div class="st-methods"><span>Colorectal cancer lines (HCT116, LoVo)</span><span>Normal colon epithelium (CCD-841 CoN)</span><span>DNA extraction</span><span>DNA library preparation</span><span>Mitochondrial whole-genome sequencing (Illumina MiniSeq)</span><span>Variant analysis</span></div>
       </div>
       <div class="stage">
         <div class="st-num">STAGE 02</div>
         <div class="st-title">Editor design and validation</div>
         <div class="st-q">Can an editor be built so the variant sits inside its binding site, with a C in the editing window that converts to a premature stop codon? The shared variant fell in <em>MT-ND4</em> &mdash; a gene the cell cannot lose.</div>
-        <div class="st-methods"><span>DdCBE design</span><span>TALED design</span><span>Golden Gate cloning</span><span>Gibson assembly</span><span>Transfection</span><span>Amplicon deep sequencing</span><span>Silent-editing control</span></div>
+        <div class="st-methods"><span>DdCBE design</span><span>TALED design</span><span>Golden Gate cloning</span><span>Gibson assembly</span><span>Transfection</span><span>Amplicon deep sequencing</span><span>Editing efficiency quantification</span><span>Silent-editing control</span></div>
       </div>
       <div class="stage">
         <div class="st-num">STAGE 03</div>
@@ -385,7 +395,7 @@
         <div class="st-num">STAGE 05</div>
         <div class="st-title">Toward in vivo<span class="planned">Ongoing</span></div>
         <div class="st-q">Can the same strategy be tested in an immunocompetent animal? Mouse syngeneic lines were sequenced to find their own targetable variants and editors designed against them; the in vivo study follows.</div>
-        <div class="st-methods"><span>CT26, MC38, B16F10</span><span>Mitochondrial whole-genome sequencing</span><span>Variant calling</span><span>DdCBE design</span><span>B6 mouse organ harvest</span><span>Tissue DNA extraction</span></div>
+        <div class="st-methods"><span>CT26, MC38, B16F10</span><span>Mitochondrial whole-genome sequencing</span><span>Variant analysis</span><span>DdCBE design</span><span>B6 mouse organ harvest</span><span>Tissue DNA extraction</span></div>
       </div>
     </div>
   </details>
@@ -410,13 +420,13 @@
       <div class="stage">
         <div class="st-num">STAGE 01</div>
         <div class="st-title">Construct design</div>
-        <div class="st-q">DdCBE works as two halves. Each is fused to the particle's Gag protein and packaged into its own particle, to be cut free once inside.</div>
-        <div class="st-methods"><span>Gag&ndash;editor fusion plasmids</span><span>Separate packaging of each DdCBE half</span><span>Intein-based VLP</span><span>P3/P4 protease-cleavable VLP</span><span>Gibson assembly</span><span>Golden Gate cloning</span></div>
+        <div class="st-q">A split DdCBE comes in two halves. Each is fused to the particle's Gag protein and packaged into its own particle, to be cut free inside the cell.</div>
+        <div class="st-methods"><span>Gag&ndash;editor fusion plasmids</span><span>Separate packaging of each split-DdCBE half</span><span>Intein-based VLP</span><span>P3/P4 protease-cleavable VLP</span><span>Gibson assembly</span><span>Golden Gate cloning</span></div>
       </div>
       <div class="stage">
         <div class="st-num">STAGE 02</div>
         <div class="st-title">Production and cargo release</div>
-        <div class="st-q">Are particles produced, is the editor loaded into them, and is it cleaved free?</div>
+        <div class="st-q">Do the particles form, carry the editor, and release it inside the cell?</div>
         <div class="st-methods"><span>MMLV-based VLP production</span><span>p30 ELISA</span><span>FLAG ELISA</span><span>Western blotting</span></div>
       </div>
       <div class="stage">
@@ -544,24 +554,17 @@
   <h3>Scholarships</h3>
   <div class="row">
     <div>
-      <div class="title">National Grant — Full Tuition</div>
-      <div class="sub">Korea Student Aid Foundation</div>
-    </div>
-    <div class="date">2024 – 2026</div>
-  </div>
-  <div class="row">
-    <div>
-      <div class="title">Korea University Special Scholarship</div>
-      <div class="sub">Korea University</div>
-    </div>
-    <div class="date">Fall 2023</div>
-  </div>
-  <div class="row">
-    <div>
       <div class="title">Suncheon Yangcheon Scholarship</div>
-      <div class="sub">Suncheon Yangcheon Scholarship Foundation</div>
+      <div class="sub">Suncheon Yangcheon Scholarship Foundation &mdash; awarded on academic record and study plan</div>
     </div>
     <div class="date">Spring 2022, Spring 2023</div>
+  </div>
+  <div class="row">
+    <div>
+      <div class="title">National Grant, Full Tuition</div>
+      <div class="sub">Korea Student Aid Foundation</div>
+    </div>
+    <div class="date">2024 &ndash; 2026</div>
   </div>
 
   <h3>Honors</h3>
@@ -595,10 +598,10 @@
       <summary>
         <div class="toggle">+</div>
         <div class="sk-name">Sequencing &amp; analysis</div>
-        <div class="sk-sum">mtDNA whole-genome, amplicon deep sequencing, variant calling</div>
+        <div class="sk-sum">mtDNA whole-genome, amplicon deep sequencing, editing quantification</div>
       </summary>
       <div class="card-body">
-        <div class="tags"><span>Mitochondrial whole-genome sequencing</span><span>Amplicon deep sequencing</span><span>Variant calling</span><span>Sanger sequencing analysis</span><span>RNA-seq result interpretation and visualization</span></div>
+        <div class="tags"><span>Mitochondrial whole-genome sequencing</span><span>Amplicon deep sequencing</span><span>Variant analysis</span><span>Editing efficiency quantification</span><span>Sanger sequencing analysis</span><span>RNA-seq result interpretation and visualization</span></div>
       </div>
     </details>
 
