@@ -1,56 +1,423 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seungyeon Huh | Research Portfolio</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 850px;
-      margin: 60px auto;
-      padding: 0 24px;
-      line-height: 1.7;
-      color: #292929;
-    }
-    h1 { font-size: 36px; margin-bottom: 5px; }
-    h2 { margin-top: 45px; border-bottom: 1px solid #ddd; }
-    a { color: #2964a3; }
-    .subtitle { color: #666; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seungyeon Huh</title>
+<meta name="description" content="Seungyeon Huh - undergraduate researcher in biotechnology at Korea University, working on mitochondrial genome editing and gene therapy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFDF9;
+    --card: #FFFFFF;
+    --text: #262624;
+    --muted: #6F6C66;
+    --line: #EBE8E1;
+    --accent: #2F6B4F;
+    --accent-soft: #EDF4EF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 66px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: .2s; }
+  a:hover { border-bottom-color: var(--accent); }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 253, 249, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; gap: 16px; }
+  nav .logo { font-family: "Source Serif 4", serif; font-weight: 600; color: var(--text); border: none; white-space: nowrap; }
+  nav ul { display: flex; gap: 18px; list-style: none; font-size: 14px; overflow-x: auto; scrollbar-width: none; }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav ul a { color: var(--muted); border: none; white-space: nowrap; }
+  nav ul a:hover { color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  header { padding: 70px 0 46px; }
+  .hero { display: flex; gap: 32px; align-items: center; }
+  .photo {
+    width: 130px; height: 130px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 3px solid var(--accent);
+    object-fit: cover;
+  }
+  h1 { font-family: "Source Serif 4", serif; font-size: 38px; font-weight: 600; line-height: 1.2; }
+  .korean { font-size: 18px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+  .role { color: var(--muted); margin-top: 6px; }
+  .status {
+    display: inline-block; margin-top: 12px;
+    font-size: 13px; font-weight: 500;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 12px; border-radius: 6px;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .links a {
+    font-size: 13px; font-weight: 500;
+    padding: 5px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+  }
+  .links a:hover { background: var(--accent); color: #fff; }
+
+  /* ---------- sections ---------- */
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Source Serif 4", serif;
+    font-size: 23px; font-weight: 600;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2::before { content: ""; width: 18px; height: 3px; background: var(--accent); border-radius: 2px; }
+  h3 { font-size: 15px; font-weight: 600; margin: 26px 0 12px; }
+  p + p { margin-top: 12px; }
+  .muted { color: var(--muted); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tags span {
+    font-size: 12.5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 11px;
+    border-radius: 6px;
+  }
+
+  /* ---------- research ---------- */
+  .lab { margin-bottom: 30px; }
+  .lab:last-child { margin-bottom: 0; }
+  .lab-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .lab-name { font-weight: 600; font-size: 17px; }
+  .lab-date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .lab-sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-top: 14px;
+  }
+  .project .title { font-weight: 600; font-size: 15px; line-height: 1.5; }
+  .project .note { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .project ul { margin: 11px 0 0 18px; font-size: 15px; }
+  .project li + li { margin-top: 5px; }
+  .project li::marker { color: var(--accent); }
+  .methods { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .methods .label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 7px; }
+
+  /* ---------- lists ---------- */
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 11px 0; }
+  .item + .item { border-top: 1px solid var(--line); }
+  .item .title { font-weight: 600; }
+  .item .sub { color: var(--muted); font-size: 15px; }
+  .item .date { color: var(--muted); font-size: 14px; white-space: nowrap; text-align: right; }
+
+  .pubs { list-style: none; }
+  .pubs li { position: relative; padding: 10px 0 10px 30px; font-size: 15px; }
+  .pubs li::before {
+    content: "";
+    position: absolute; left: 5px; top: 20px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .pubs .me { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .pubs .venue { font-style: italic; color: var(--muted); }
+  .pubs .foot { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  footer { padding: 36px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 600px) {
+    nav ul { gap: 14px; font-size: 13px; }
+    header { padding: 42px 0 32px; }
+    .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .photo { width: 108px; height: 108px; }
+    h1 { font-size: 30px; }
+    .korean { display: block; margin: 4px 0 0; font-size: 16px; }
+    .item { grid-template-columns: 1fr; }
+    .item .date { text-align: left; }
+    .project { padding: 15px 17px; }
+  }
+</style>
 </head>
 <body>
-  <h1>Seungyeon Huh</h1>
-  <p class="subtitle">B.S. Candidate in Biotechnology | Korea University</p>
 
-  <h2>About Me</h2>
-  <p>
-    I am an undergraduate researcher interested in
-    genome editing, disease biology, and therapeutic
-    applications of genetic engineering.
-  </p>
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Seungyeon Huh</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#beyond">Beyond the Lab</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <h2>Research Experience</h2>
-  <h3>Mitochondrial Genome Editing</h3>
-  <p>
-    Investigating therapeutic strategies targeting
-    mitochondrial DNA mutations in cancer.
-  </p>
+<div class="wrap">
 
-  <h3>VLP-Mediated Delivery</h3>
-  <p>
-    Exploring virus-like particle-based delivery
-    of mitochondrial genome editors.
-  </p>
+  <!-- ===================== HERO ===================== -->
+  <header>
+    <div class="hero">
+      <img class="photo" src="profile.jpg" alt="Seungyeon Huh">
+      <div>
+        <h1>Seungyeon Huh<span class="korean">허승연</span></h1>
+        <p class="role">Undergraduate Researcher · Division of Biotechnology, Korea University</p>
+        <span class="status">Applying to PhD programs for Fall 2027</span>
+        <div class="links">
+          <a href="mailto:syeonhuh@gmail.com">Email</a>
+          <a href="cv.pdf" target="_blank">CV</a>
+          <a href="https://www.linkedin.com/in/YOUR-ID" target="_blank">LinkedIn</a>
+          <a href="https://github.com/seungyeonhuh" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <h2>Education</h2>
-  <p>Korea University — B.S. in Biotechnology (Expected 2027)</p>
-  <p>Technical University of Munich — Exchange Program</p>
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      I am a senior in the Division of Biotechnology at Korea University and an undergraduate
+      researcher in the Advanced Mitochondrial Genome Editing Lab, where I design mitochondrial
+      base editors against cancer-specific mtDNA variants and build virus-like particles to
+      deliver them.
+    </p>
+    <p>
+      What draws me to gene therapy is that the disease itself dictates the strategy — whether a
+      target should be corrected, eliminated, or modulated. I would like to extend my work from
+      mitochondrial DNA variants to nuclear variants that compromise mitochondrial function, and
+      ask whether correcting them can restore it.
+    </p>
+    <h3>Research interests</h3>
+    <div class="tags">
+      <span>Gene therapy</span>
+      <span>Therapeutic genome editing</span>
+      <span>Disease mechanisms</span>
+      <span>Delivery technologies</span>
+      <span>Translational research</span>
+    </div>
+  </section>
 
-  <h2>Contact</h2>
-  <p>
-    <a href="https://github.com/seungyeonhuh">GitHub Profile</a>
-  </p>
+  <!-- ===================== RESEARCH ===================== -->
+  <section id="research">
+    <h2>Research</h2>
+
+    <div class="lab">
+      <div class="lab-head">
+        <div>
+          <div class="lab-name">Advanced Mitochondrial Genome Editing Lab, Korea University</div>
+          <div class="lab-sub">Undergraduate Researcher · Advisor: Dr. Hyunji Lee</div>
+        </div>
+        <div class="lab-date">Jul 2025 – Present</div>
+      </div>
+
+      <div class="project">
+        <div class="title">Precision Cancer Gene Therapy Using Cancer-Specific Mitochondrial Mutations</div>
+        <ul>
+          <li>Identified candidate cancer-specific mtDNA variants in colorectal cancer cells through mitochondrial whole-genome sequencing and variant analysis.</li>
+          <li>Designed mitochondrial base editors to introduce a premature stop codon into an essential mitochondrial gene (<em>MT-ND4</em>), and quantified editing by amplicon deep sequencing.</li>
+          <li>Evaluated the functional consequences of editing on mitochondrial respiration, viability, proliferation, migration, and markers of cell death.</li>
+          <li>Built a silent-editing control to separate the anticancer effect from the act of editing itself.</li>
+          <li>Analyzed patient tumor mtDNA to assess how broadly the strategy might apply.</li>
+        </ul>
+        <div class="methods">
+          <div class="label">Methods</div>
+          <div class="tags">
+            <span>DdCBE</span>
+            <span>TALED</span>
+            <span>mtDNA whole-genome sequencing</span>
+            <span>Variant analysis</span>
+            <span>Amplicon deep sequencing</span>
+            <span>Seahorse assay</span>
+            <span>Flow cytometry</span>
+            <span>Transwell &amp; wound-healing assays</span>
+            <span>Western blotting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="title">Virus-Like Particle-Mediated Protein Delivery of Mitochondrial Base Editors</div>
+        <div class="note">Collaborative project with Seoul National University · Co-advisor: Dr. Kyoungmi Kim</div>
+        <ul>
+          <li>Designed and constructed Gag–editor fusion plasmids with protease-cleavable and intein-based linkers, so that split mitochondrial base editors are loaded into particles and released inside the cell.</li>
+          <li>Produced MMLV-based VLPs and characterized particle production, editor loading, editor cleavage, and editing activity.</li>
+        </ul>
+        <div class="methods">
+          <div class="label">Methods</div>
+          <div class="tags">
+            <span>Plasmid design</span>
+            <span>Gibson assembly</span>
+            <span>Golden Gate cloning</span>
+            <span>VLP production</span>
+            <span>ELISA</span>
+            <span>Western blotting</span>
+            <span>Amplicon deep sequencing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head">
+        <div>
+          <div class="lab-name">Biochemistry Lab, Korea University</div>
+          <div class="lab-sub">Undergraduate Researcher · Advisor: Dr. Namhyun Chung</div>
+        </div>
+        <div class="lab-date">Jun 2023 – Aug 2023</div>
+      </div>
+
+      <div class="project">
+        <div class="title">Identification of Candidate Anticancer Peptides from <em>Anoplophora glabripennis</em></div>
+        <ul>
+          <li>Selected two peptide candidates from a tryptic digest of <em>A. glabripennis</em> extract using length, net charge, and structural features typical of anticancer peptides; one reduced viability in lung cancer cells and raised apoptosis-associated markers.</li>
+        </ul>
+        <div class="methods">
+          <div class="label">Methods</div>
+          <div class="tags">
+            <span>Mammalian cell culture</span>
+            <span>Cell viability assay</span>
+            <span>Western blotting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="publications">
+    <h2>Publications &amp; Presentations</h2>
+
+    <h3 style="margin-top:0">Manuscripts</h3>
+    <ul class="pubs">
+      <li>
+        S. Kim<sup>†</sup>, J. Shin<sup>†</sup>, <span class="me">S. Huh</span>, J. Park, J. Hwang,
+        H. Kwon<sup>*</sup>, W. Jang<sup>*</sup>, J. Choi<sup>*</sup>, and H. Lee<sup>*</sup>.
+        Cancer-Specific mtDNA Mutation-Guided Mitochondrial Base Editing for Precision Cancer Therapy.
+        <span class="venue">Manuscript in preparation.</span>
+        <div class="foot"><sup>†</sup>Co-first authors; <sup>*</sup>Co-corresponding authors.</div>
+      </li>
+    </ul>
+
+    <h3>Conference Presentations</h3>
+    <ul class="pubs">
+      <li>
+        <span class="me">S. Huh</span>. Ribonucleotide Incorporation into Mitochondrial DNA Drives Inflammation:
+        A Review with Proposed Genome-Editing Strategies for MGME1 Deficiency.
+        <span class="venue">Poster presentation, K-BioX Global Innovation Summit 2026</span>,
+        Chuncheon, South Korea, Nov 2026.
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="item">
+      <div>
+        <div class="title">Korea University</div>
+        <div class="sub">B.S. in Biotechnology · Seoul, South Korea</div>
+      </div>
+      <div class="date">Mar 2022 – Feb 2027 (expected)</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="title">Technical University of Munich</div>
+        <div class="sub">Exchange Program, TUM School of Life Sciences · Freising, Germany</div>
+      </div>
+      <div class="date">Fall 2024</div>
+    </div>
+
+    <h3>Additional Training</h3>
+    <div class="item">
+      <div>
+        <div class="title">Bioinformatics Specialization</div>
+        <div class="sub">
+          University of California San Diego (Coursera) ·
+          <a href="https://coursera.org/verify/specialization/2XJKGAHHXDDE" target="_blank">verify</a>
+        </div>
+      </div>
+      <div class="date">Nov 2026</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="title">Genomic Data Science Specialization</div>
+        <div class="sub">
+          Johns Hopkins University (Coursera) ·
+          <a href="https://coursera.org/verify/specialization/2EQN6I7XV05Z" target="_blank">verify</a>
+        </div>
+      </div>
+      <div class="date">Sep 2026</div>
+    </div>
+  </section>
+
+  <!-- ===================== BEYOND THE LAB ===================== -->
+  <section id="beyond">
+    <h2>Beyond the Lab</h2>
+    <p class="muted" style="font-size:15px; margin-bottom:6px">
+      Teaching and mentoring are the parts of science I would keep even if I did nothing else.
+    </p>
+    <div class="item">
+      <div>
+        <div class="title">Peer Research Mentor</div>
+        <div class="sub">Advanced Mitochondrial Genome Editing Lab — trained new interns in wet-lab techniques and wrote a troubleshooting manual for incoming members.</div>
+      </div>
+      <div class="date">Dec 2025 – Present</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="title">Volunteer, Korean Central Medical Volunteer Association</div>
+        <div class="sub">Health education and first-aid kit training for older adults.</div>
+      </div>
+      <div class="date">Sep 2026 – Present</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="title">Volunteer Academic Mentor, Jung-gu District Office</div>
+        <div class="sub">One-on-one science mentoring for a middle school student, built around what they already care about.</div>
+      </div>
+      <div class="date">Sep 2026 – Present</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="title">International Cultural Exchange Organizer, TUM</div>
+        <div class="sub">Started and ran six cross-cultural events with student council members from several countries.</div>
+      </div>
+      <div class="date">Oct 2024 – Mar 2025</div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      <a href="mailto:syeonhuh@gmail.com">syeonhuh@gmail.com</a><br>
+      <a href="mailto:huh030606@korea.ac.kr">huh030606@korea.ac.kr</a>
+    </p>
+    <p class="muted" style="font-size:15px">
+      Division of Biotechnology, Korea University, Seoul, South Korea<br>
+      I am always glad to hear from people working on genome editing and gene therapy.
+    </p>
+  </section>
+
+  <footer>© 2026 Seungyeon Huh · Last updated December 2026</footer>
+</div>
+
 </body>
 </html>
