@@ -196,24 +196,17 @@
   .pub .foot { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
 
   /* ---------------- skills grid ---------------- */
-  .sgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  details.skill {
+  .sgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .skill {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
     box-shadow: var(--shadow);
+    padding: 17px 18px 19px;
   }
-  details.skill > summary {
-    list-style: none; cursor: pointer;
-    padding: 16px 44px 16px 18px;
-    position: relative;
-  }
-  details.skill > summary::-webkit-details-marker { display: none; }
-  details.skill .sk-name { font-weight: 600; font-size: 15px; }
-  details.skill .sk-sum { color: var(--muted); font-size: 13.5px; margin-top: 3px; line-height: 1.55; }
-  details.skill .toggle { top: 17px; right: 16px; width: 24px; height: 24px; line-height: 22px; font-size: 14px; }
-  details.skill .card-body { padding: 14px 18px 18px; margin-top: 0; }
-  details.skill .card-body .tags span { background: var(--bg); }
+  .skill .sk-name { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .skill .tags { margin-top: 11px; }
+  .skill .tags span { background: var(--bg); }
 
   /* ---------- 접히는 그림 ---------- */
   details.fig {
@@ -257,25 +250,11 @@
   .bcard .bd { font-size: 14.5px; color: #4A4945; margin-top: 11px; line-height: 1.6; }
 
   /* ---------- Contact ---------- */
-  .ccard {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 26px 28px;
-    box-shadow: var(--shadow);
-  }
-  .ccard .crow { display: grid; grid-template-columns: 120px 1fr; gap: 6px 18px; padding: 9px 0; font-size: 15px; }
-  .ccard .crow + .crow { border-top: 1px solid var(--line); }
-  .ccard .cl { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; padding-top: 3px; }
-  .ccard .clinks { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ccard .clinks a {
-    font-size: 13px; font-weight: 500;
-    padding: 5px 15px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--text);
-  }
-  .ccard .clinks a:hover { border-color: var(--accent); color: var(--accent); }
+  .cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .cgrid .cl { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: .03em; margin-bottom: 7px; }
+  .cgrid .cv { font-size: 15px; line-height: 1.8; }
+  .cgrid a { border-bottom: 1px solid #D5D1C7; }
+  .cgrid a:hover { border-bottom-color: var(--accent); }
 
   footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 
@@ -294,8 +273,7 @@
     .row { grid-template-columns: 1fr; }
     .row .date { text-align: left; }
     .sgrid, .bgrid { grid-template-columns: 1fr; }
-    .ccard { padding: 20px; }
-    .ccard .crow { grid-template-columns: 1fr; }
+    .cgrid { grid-template-columns: 1fr; gap: 20px; }
     .hero { flex-direction: column-reverse; align-items: flex-start; gap: 26px; }
     .photo { width: 150px; height: 188px; }
     details.card > summary { padding: 17px 18px; }
@@ -351,7 +329,7 @@
   <p class="lead">Open any card for the full breakdown of a project.</p>
 
   <!-- 01 -->
-  <details class="card" id="r1" open>
+  <details class="card" id="r1">
     <summary>
       <div class="toggle">+</div>
       <div class="eyebrow">01 · GENOME EDITING THERAPY</div>
@@ -555,14 +533,14 @@
   <div class="row">
     <div>
       <div class="title">Suncheon Yangcheon Scholarship</div>
-      <div class="sub">Suncheon Yangcheon Scholarship Foundation &mdash; awarded on academic record and study plan</div>
+      <div class="sub">Merit-based &middot; KRW 1,000,000 (2022), KRW 3,000,000 (2023)</div>
     </div>
     <div class="date">Spring 2022, Spring 2023</div>
   </div>
   <div class="row">
     <div>
-      <div class="title">National Grant, Full Tuition</div>
-      <div class="sub">Korea Student Aid Foundation</div>
+      <div class="title">National Grant</div>
+      <div class="sub">Need-based &middot; full tuition &middot; Korea Student Aid Foundation</div>
     </div>
     <div class="date">2024 &ndash; 2026</div>
   </div>
@@ -580,96 +558,47 @@
 <!-- ========================= SKILLS ========================= -->
 <section id="skills">
   <h2>Skills &amp; Techniques</h2>
-  <p class="lead">Open any card for the full method list.</p>
   <div class="sgrid">
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Genome editing</div>
-        <div class="sk-sum">Mitochondrial base editors, CRISPR–Cas9, guide design</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>DdCBE</span><span>TALED</span><span>ZFD</span><span>CRISPR–Cas9</span><span>sgRNA design</span><span>Cas9 cleavage assay</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Genome editing</div>
+      <div class="tags"><span>DdCBE</span><span>TALED</span><span>ZFD</span><span>CRISPR&ndash;Cas9</span><span>sgRNA design</span><span>Cas9 cleavage assay</span></div>
+    </div>
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Sequencing &amp; analysis</div>
-        <div class="sk-sum">mtDNA whole-genome, amplicon deep sequencing, editing quantification</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>Mitochondrial whole-genome sequencing</span><span>Amplicon deep sequencing</span><span>Variant analysis</span><span>Editing efficiency quantification</span><span>Sanger sequencing analysis</span><span>RNA-seq result interpretation and visualization</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Sequencing &amp; analysis</div>
+      <div class="tags"><span>Mitochondrial whole-genome sequencing</span><span>Amplicon deep sequencing</span><span>Variant analysis</span><span>Editing efficiency quantification</span><span>Sanger sequencing analysis</span><span>RNA-seq result interpretation and visualization</span></div>
+    </div>
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Cell biology</div>
-        <div class="sk-sum">Mammalian and cancer cell culture, transfection, imaging</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>Mammalian cell culture</span><span>Human cancer cell culture</span><span>Transfection</span><span>Fluorescence microscopy</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Cell biology</div>
+      <div class="tags"><span>Mammalian cell culture</span><span>Human cancer cell culture</span><span>Transfection</span><span>Transduction</span><span>Fluorescence microscopy</span></div>
+    </div>
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Functional assays</div>
-        <div class="sk-sum">Respiration, viability, migration, flow cytometry</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>Seahorse assay</span><span>Cell viability assay</span><span>Transwell assay</span><span>Wound-healing assay</span><span>Flow cytometry</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Functional assays</div>
+      <div class="tags"><span>Seahorse assay</span><span>Cell viability assay</span><span>Transwell assay</span><span>Wound-healing assay</span><span>Flow cytometry</span></div>
+    </div>
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Molecular biology</div>
-        <div class="sk-sum">Cloning, PCR, nucleic acid work, VLP production</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>Gibson assembly</span><span>Golden Gate cloning</span><span>PCR</span><span>RT-qPCR</span><span>DNA/RNA extraction</span><span><em>In vitro</em> transcription</span><span>VLP production</span><span>DNA library preparation</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Molecular biology</div>
+      <div class="tags"><span>Gibson assembly</span><span>Golden Gate cloning</span><span>PCR</span><span>RT-qPCR</span><span>DNA/RNA extraction</span><span><em>In vitro</em> transcription</span><span>VLP production</span><span>DNA library preparation</span></div>
+    </div>
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Biochemistry</div>
-        <div class="sk-sum">Protein quantification, blotting, ELISA, mitochondrial isolation</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>Bradford assay</span><span>SDS-PAGE</span><span>Western blotting</span><span>ELISA</span><span>Mitochondrial isolation</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Biochemistry</div>
+      <div class="tags"><span>Bradford assay</span><span>SDS-PAGE</span><span>Western blotting</span><span>ELISA</span><span>Mitochondrial isolation</span></div>
+    </div>
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Animal work</div>
-        <div class="sk-sum">Basic mouse handling and tissue collection</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>Mouse handling</span><span>Dissection</span><span>Organ collection</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Animal work</div>
+      <div class="tags"><span>Mouse handling</span><span>Dissection</span><span>Organ collection</span></div>
+    </div>
 
-    <details class="skill">
-      <summary>
-        <div class="toggle">+</div>
-        <div class="sk-name">Data analysis</div>
-        <div class="sk-sum">Quantification, statistics, figure preparation</div>
-      </summary>
-      <div class="card-body">
-        <div class="tags"><span>GraphPad Prism</span><span>ImageJ</span></div>
-      </div>
-    </details>
+    <div class="skill">
+      <div class="sk-name">Data analysis</div>
+      <div class="tags"><span>GraphPad Prism</span><span>ImageJ</span></div>
+    </div>
 
   </div>
 </section>
@@ -720,27 +649,27 @@
 
 <!-- ========================= CONTACT ========================= -->
 <section id="contact">
-  <h2>Contact</h2>
-  <div class="ccard">
-    <div class="crow">
+  <h2>Get in touch</h2>
+  <div class="cgrid">
+    <div>
       <div class="cl">Email</div>
-      <div>
+      <div class="cv">
         <a href="mailto:syeonhuh@gmail.com">syeonhuh@gmail.com</a><br>
         <a href="mailto:huh030606@korea.ac.kr">huh030606@korea.ac.kr</a>
       </div>
     </div>
-    <div class="crow">
-      <div class="cl">Lab</div>
-      <div>Advanced Mitochondrial Genome Editing Lab<br>Division of Biotechnology, Korea University, Seoul, South Korea</div>
+    <div>
+      <div class="cl">Profiles</div>
+      <div class="cv"><a href="https://www.linkedin.com/in/seungyeon-huh-aa14053a7/" target="_blank">LinkedIn</a></div>
     </div>
-    <div class="crow">
-      <div class="cl">Elsewhere</div>
-      <div class="clinks">
-        <a href="cv.pdf" target="_blank">CV</a>
-        <a href="https://www.linkedin.com/in/seungyeon-huh-aa14053a7/" target="_blank">LinkedIn</a>
-      </div>
+    <div>
+      <div class="cl">Document</div>
+      <div class="cv"><a href="cv.pdf" target="_blank">Curriculum vitae (PDF)</a></div>
     </div>
   </div>
+  <p class="muted" style="font-size:14px; margin-top:26px">
+    Advanced Mitochondrial Genome Editing Lab &middot; Division of Biotechnology, Korea University, Seoul, South Korea
+  </p>
 </section>
 
 <footer>© 2026 Seungyeon Huh · Last updated December 2026</footer>
